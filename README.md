@@ -18,6 +18,7 @@ drawn from two active GAMS projects:
 ## What's here
 ```
 examples/
+  croner_teaching_example.ttl
   gumpenhuber_example.ttl       # mutually exclusive alternatives (Section 2.1)
   tartini_naumann_example.ttl   # graded/qualified uncertainty + preferred
                                 # claims + selective flattening (Section 2.2, 3)
