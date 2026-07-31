@@ -24,11 +24,8 @@ examples/
                                 # claims + selective flattening (Section 2.2, 3)
 ```
 ## Note on the data
-Person identities, dates, and source references in `tartini_naumann_example.ttl`
-are illustrative placeholders built around a real historical figure (Johann
-Gottlieb Naumann) for demonstration purposes; they do not reproduce internal
-GAMS project data or identifiers. `gumpenhuber_example.ttl` is adapted
-similarly from the GuDiE project's modelling pattern.
+Person identities, dates, and relationships in the examples are real, simplified 
+from the full project data; internal GAMS URIs have been replaced with example.org placeholders.  
 
 **Affiliation:** Department of Digital Humanities, University of Graz.
 
