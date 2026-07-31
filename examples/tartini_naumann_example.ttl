@@ -1,0 +1,220 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix bioc: <http://ldf.fi/schema/bioc/> .
+@prefix ex: <http://example.org/trtn#> .
+
+# Person: Johann Gottlieb Naumann
+ex:person_Naumann a bioc:Person ;
+	rdfs:label "Johann Gottlieb Naumann" ;
+	crm:P1_is_identified_by ex:app_Naumann_pref ;
+	owl:sameAs <https://d-nb.info/gnd/118738208>, <http://viaf.org/viaf/34652621> ;
+	ex:isMemberOfCollection ex:collection_trtn .
+
+ex:app_Naumann_pref a crm:E41_Appellation ;
+	crm:P190_has_symbolic_content "Johann Gottlieb Naumann" ;
+	crm:P2_has_type ex:PreferredName .
+
+# Birth and death - undisputed biographical facts
+ex:birth_Naumann_01 a crm:E67_Birth ;
+	crm:P98_brought_into_life ex:person_Naumann ;
+	crm:P4_has_time-span ex:ts_birth_Naumann_01 ;
+	crm:P7_took_place_at <https://sws.geonames.org/2948000/> .
+
+ex:ts_birth_Naumann_01 a crm:E52_Time-Span ;
+	crm:P82a_begin_of_the_begin "1741-04-17"^^<http://www.w3.org/2001/XMLSchema#date> ;
+	crm:P82b_end_of_the_end "1741-04-17"^^<http://www.w3.org/2001/XMLSchema#date> .
+
+<https://sws.geonames.org/2948000/> a crm:E53_Place ;
+	rdfs:label "Blasewitz, Dresden" ;
+	crm:P89_falls_within ex:place_GERMANY .
+
+ex:death_Naumann_01 a crm:E69_Death ;
+	crm:P100_was_death_of ex:person_Naumann ;
+	crm:P4_has_time-span ex:ts_death_Naumann_01 ;
+	crm:P7_took_place_at <https://sws.geonames.org/2935022/> .
+
+ex:ts_death_Naumann_01 a crm:E52_Time-Span ;
+	crm:P82a_begin_of_the_begin "1801-10-23"^^<http://www.w3.org/2001/XMLSchema#date> ;
+	crm:P82b_end_of_the_end "1801-10-23"^^<http://www.w3.org/2001/XMLSchema#date> .
+
+<https://sws.geonames.org/2935022/> a crm:E53_Place ;
+	rdfs:label "Dresden" ;
+	crm:P89_falls_within ex:place_GERMANY .
+
+ex:place_GERMANY a crm:E53_Place ;
+	rdfs:label "Germany" .
+
+ex:factoid_Naumann_bio_01 a crm:E13_Attribute_Assignment, ex:BiographicalFactoid ;
+	ex:has_author ex:researcher_RW ;
+	ex:has_interpretation ex:birth_Naumann_01, ex:death_Naumann_01 .
+
+# Occupation factoids - three sources, converging on "composer", diverging on the rest
+ex:role_Naumann_composer a ex:Composer ;
+	bioc:inheres_in ex:person_Naumann .
+
+ex:role_Naumann_conductor a ex:Conductor ;
+	bioc:inheres_in ex:person_Naumann .
+
+ex:role_Naumann_chapelmaster a ex:ChapelMaster ;
+	bioc:inheres_in ex:person_Naumann .
+
+ex:factoid_Naumann_occ_source_A a crm:E13_Attribute_Assignment, ex:OccupationFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_A ;
+	ex:has_interpretation ex:role_Naumann_composer, ex:role_Naumann_conductor, ex:role_Naumann_chapelmaster .
+
+ex:factoid_Naumann_occ_source_B a crm:E13_Attribute_Assignment, ex:OccupationFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_B ;
+	ex:has_interpretation ex:role_Naumann_composer .
+
+ex:factoid_Naumann_occ_source_C a crm:E13_Attribute_Assignment, ex:OccupationFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_C ;
+	ex:has_interpretation ex:role_Naumann_chapelmaster .
+
+# Tartini
+ex:person_Tartini a bioc:Person ;
+	rdfs:label "Giuseppe Tartini" ;
+	owl:sameAs <https://d-nb.info/gnd/118620878> .
+
+# Contact factoid A (source A): dated "1757" to "1762", both uncertain,
+# offered as an alternative to the two other sourced dating scenarios below 
+ex:contact_Naumann_Tartini_source_A a ex:ContactWithTartini, bioc:Event ;
+	crm:P11_had_participant ex:person_Naumann, ex:person_Tartini ;
+	crm:P4_has_time-span ex:ts_contact_Naumann_source_A .
+
+ex:ts_contact_Naumann_source_A a crm:E52_Time-Span .
+
+ex:attrAssign_Naumann_A_start a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_A ;
+	crm:P177_assigned_property_of_type crm:P82a_begin_of_the_begin ;
+	crm:P141_assigned "1757"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "uncertain" ;
+	ex:is_alternative_to ex:attrAssign_Naumann_B_start, ex:attrAssign_Naumann_C_start .
+
+ex:attrAssign_Naumann_A_end a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_A ;
+	crm:P177_assigned_property_of_type crm:P82b_end_of_the_end ;
+	crm:P141_assigned "1762"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "uncertain" ;
+	ex:is_alternative_to ex:attrAssign_Naumann_B_end, ex:attrAssign_Naumann_C_end .
+
+ex:factoid_Naumann_contact_source_A a crm:E13_Attribute_Assignment, ex:ContactFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_A ;
+	ex:has_interpretation ex:contact_Naumann_Tartini_source_A, ex:attrAssign_Naumann_A_start, ex:attrAssign_Naumann_A_end ;
+	ex:is_alternative_to ex:factoid_Naumann_contact_source_B, ex:factoid_Naumann_contact_source_C ;
+	ex:has_status "disputed" ;
+	ex:has_note "Both start and end dates are approximate; source A gives no internal evidence to anchor either boundary." .
+
+# Contact factoid B (source B): start date "1759" is certain, end date "1762" is uncertain
+ex:contact_Naumann_Tartini_source_B a ex:ContactWithTartini, bioc:Event ;
+	crm:P11_had_participant ex:person_Naumann, ex:person_Tartini ;
+	crm:P4_has_time-span ex:ts_contact_Naumann_source_B .
+
+ex:ts_contact_Naumann_source_B a crm:E52_Time-Span ;
+	crm:P82a_begin_of_the_begin "1759"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	crm:P82b_end_of_the_end "1762"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+
+ex:attrAssign_Naumann_B_start a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_B ;
+	crm:P177_assigned_property_of_type crm:P82a_begin_of_the_begin ;
+	crm:P141_assigned "1759"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "certain" .
+
+ex:attrAssign_Naumann_B_end a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_B ;
+	crm:P177_assigned_property_of_type crm:P82b_end_of_the_end ;
+	crm:P141_assigned "1762"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "uncertain" ;
+	ex:is_alternative_to ex:attrAssign_Naumann_A_end, ex:attrAssign_Naumann_C_end .
+
+# The end date proposed by the "preferred" factoid B is asserted here directly,
+# The reified assignment is retained below with its certainty label & rejected alternatives.
+ex:factoid_Naumann_contact_source_B a crm:E13_Attribute_Assignment, ex:ContactFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_B ;
+	ex:has_interpretation ex:contact_Naumann_Tartini_source_B, ex:attrAssign_Naumann_B_end ;
+	ex:is_alternative_to ex:factoid_Naumann_contact_source_A, ex:factoid_Naumann_contact_source_C ;
+	ex:has_status "preferred" ;
+	ex:has_note "Source B fixes the start date precisely (1759); adopted as the working dating pending further evidence, though the end date remains approximate." .
+
+#  Contact factoid C (source C): dated "1757" to "1763", both uncertain
+ex:contact_Naumann_Tartini_source_C a ex:ContactWithTartini, bioc:Event ;
+	crm:P11_had_participant ex:person_Naumann, ex:person_Tartini ;
+	crm:P4_has_time-span ex:ts_contact_Naumann_source_C .
+
+ex:ts_contact_Naumann_source_C a crm:E52_Time-Span .
+
+ex:attrAssign_Naumann_C_start a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_C ;
+	crm:P177_assigned_property_of_type crm:P82a_begin_of_the_begin ;
+	crm:P141_assigned "1757"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "uncertain" ;
+	ex:is_alternative_to ex:attrAssign_Naumann_A_start, ex:attrAssign_Naumann_B_start .
+
+ex:attrAssign_Naumann_C_end a crm:E13_Attribute_Assignment ;
+	crm:P140_assigned_attribute_to ex:ts_contact_Naumann_source_C ;
+	crm:P177_assigned_property_of_type crm:P82b_end_of_the_end ;
+	crm:P141_assigned "1763"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+	ex:Certainty_Label "uncertain" ;
+	ex:is_alternative_to ex:attrAssign_Naumann_A_end, ex:attrAssign_Naumann_B_end .
+
+ex:factoid_Naumann_contact_source_C a crm:E13_Attribute_Assignment, ex:ContactFactoid ;
+	ex:has_author ex:researcher_GM ;
+	ex:has_source ex:source_C ;
+	ex:has_interpretation ex:contact_Naumann_Tartini_source_C, ex:attrAssign_Naumann_C_start, ex:attrAssign_Naumann_C_end ;
+	ex:is_alternative_to ex:factoid_Naumann_contact_source_A, ex:factoid_Naumann_contact_source_B ;
+	ex:has_status "disputed" ;
+	ex:has_note "Both start and end dates diverge from sources A and B by one year; treated as the weakest of the three datings." .
+
+#  Class definitions 
+ex:PreferredName a crm:E55_Type ;
+	rdfs:label "Preferred Name"@en .
+
+ex:BiographicalFactoid a owl:Class ;
+	rdfs:label "Biographical Factoid"@en ;
+	rdfs:subClassOf crm:E13_Attribute_Assignment .
+
+ex:OccupationFactoid a owl:Class ;
+	rdfs:label "Occupation Factoid"@en ;
+	rdfs:subClassOf crm:E13_Attribute_Assignment .
+
+ex:ContactFactoid a owl:Class ;
+	rdfs:label "Contact Factoid"@en ;
+	rdfs:subClassOf crm:E13_Attribute_Assignment .
+
+ex:ContactWithTartini a owl:Class ;
+	rdfs:label "Contact with Tartini"@en ;
+	rdfs:subClassOf bioc:Event .
+
+ex:Composer a owl:Class ;
+	rdfs:label "Composer"@en ;
+	rdfs:subClassOf bioc:Occupation .
+
+ex:Conductor a owl:Class ;
+	rdfs:label "Conductor"@en ;
+	rdfs:subClassOf bioc:Occupation .
+
+ex:ChapelMaster a owl:Class ;
+	rdfs:label "Chapel Master"@en ;
+	rdfs:subClassOf bioc:Occupation .
+
+# Sources and researchers (placeholders)
+ex:source_A a crm:E31_Document ;
+	rdfs:label "Source A" .
+
+ex:source_B a crm:E31_Document ;
+	rdfs:label "Source B" .
+
+ex:source_C a crm:E31_Document ;
+	rdfs:label "Source C" .
+
+ex:researcher_RW a crm:E39_Actor ;
+	rdfs:label "RW" .
+
+ex:researcher_GM a crm:E39_Actor ;
+	rdfs:label "GM" .

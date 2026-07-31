@@ -1,0 +1,111 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix efrbroo: <http://erlangen-crm.org/efrbroo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gudie: <http://www.example.org/ns/gudie> .
+@prefix ex: <http://example.org/> .
+
+# Work "Miss Sara et Sir Sampson" was performed together with two ballets ("deux petits ballets") on 1759-10-18 - no E13 node.
+<http://example.org/performance/PF00498_1759-10-18_E0413>
+    a efrbroo:F31_Performance ; 
+    crm:P165_incorporates <http://example.org/expression/E0413> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E0413> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-18"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-18"^^xsd:date
+    ] .
+
+# Ballet E1171 is one of the candidates: flat, independent low-certainty attribution
+<http://example.org/performance/PF00499_1759-10-18_E1171>
+    a efrbroo:F31_Performance ;
+    crm:P165_incorporates <http://example.org/expression/E1171> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E1171> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-18"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-18"^^xsd:date
+    ] .
+
+<http://example.org/attrAssignment/PF00499_1759-10-18_E1171-certlevel>
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <http://example.org/performance/PF00499_1759-10-18_E1171> ;
+    crm:P177_assigned_property_of_type efrbroo:R25_performed ;
+    crm:P141_assigned <http://example.org/performanceplan/E1171> ;
+    gudie:G14.1_Certainty_Label "low"^^xsd:string . 
+
+# Ballet E1175 is the second candidate: independently attested with low certainty
+<http://example.org/performance/PF00500_1759-10-18_E1175>
+    a efrbroo:F31_Performance ;
+    crm:P165_incorporates <http://example.org/expression/E1175> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E1175> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-18"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-18"^^xsd:date
+    ] .
+
+<http://example.org/attrAssignment/PF00500_1759-10-18_E1175-certlevel>
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <http://example.org/performance/PF00500_1759-10-18_E1175> ;
+    crm:P177_assigned_property_of_type efrbroo:R25_performed ;
+    crm:P141_assigned <http://example.org/performanceplan/E1175> ;
+    gudie:G14.1_Certainty_Label "low"^^xsd:string .
+
+
+# Work "Murath le Tiran" was performed together with two ballets ("deux grands ballets") on 1759-10-21. 
+# However, instead of two options, there are three, with one being identified and two others are both plausible.
+<http://example.org/performance/PF00501_1759-10-21_E0290>
+    a efrbroo:F31_Performance ;
+    crm:P165_incorporates <http://example.org/expression/E0290> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E0290> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-21"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-21"^^xsd:date
+    ] .
+
+# This is the first of the three candidates for the ballet performed on 1759-10-21, and it is identified - thus efrbroo:R25_performed.
+<http://example.org/performance/PF00502_1759-10-21_E1166>
+    a efrbroo:F31_Performance ;
+    crm:P165_incorporates <http://example.org/expression/E1166> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E1166> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-21"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-21"^^xsd:date
+    ] .
+
+# This is the second of the three candidates for the ballet performed on 1759-10-21.
+# The reified assignments for both candidates are retained below, so the rejected
+# alternative (E1165) and the grounds for preferring E1164 both remain queryable.
+<http://example.org/performance/PF00503_1759-10-21_EXPR_UNCERT>
+    a efrbroo:F31_Performance ;
+    crm:P165_incorporates <http://example.org/expression/E1164> ;
+    efrbroo:R25_performed <http://example.org/performanceplan/E1164> ;
+    crm:P4_has_time-span [
+        a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1759-10-21"^^xsd:date ;
+        crm:P82b_end_of_the_end "1759-10-21"^^xsd:date
+    ] .
+
+# Candidate A: linked to E1164. The either/or has now been resolved in its favor
+<http://example.org/attrAssignment/PF00503_1759-10-21_EXPR_UNCERT-attr-E1164>
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <http://example.org/performance/PF00503_1759-10-21_EXPR_UNCERT> ;
+    crm:P177_assigned_property_of_type efrbroo:R25_performed ;
+    crm:P141_assigned <http://example.org/performanceplan/E1164> ;
+    gudie:G14.1_Certainty_Label "0.5"^^xsd:decimal ;
+    gudie:is_alternative_to <http://example.org/attrAssignment/PF00503_1759-10-21_EXPR_UNCERT-attr-E1165> ;
+    gudie:has_status "preferred"^^xsd:string ;
+    gudie:has_note "Favored over E1165; adopted as the working identification and flattened into the main graph, though the alternative remains open."^^xsd:string .
+
+# Candidate B: linked to E1165. Remains the rejected alternative
+<http://example.org/attrAssignment/PF00503_1759-10-21_EXPR_UNCERT-attr-E1165>
+    a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <http://example.org/performance/PF00503_1759-10-21_EXPR_UNCERT> ;
+    crm:P177_assigned_property_of_type efrbroo:R25_performed ;
+    crm:P141_assigned <http://example.org/performanceplan/E1165> ;
+    gudie:G14.1_Certainty_Label "0.5"^^xsd:decimal ;
+    gudie:is_alternative_to <http://example.org/attrAssignment/PF00503_1759-10-21_EXPR_UNCERT-attr-E1164> ;
+    gudie:has_status "disputed"^^xsd:string ;
+    gudie:has_note "Less favored than E1164 on repertoire grounds; retained as the rejected alternative."^^xsd:string .
