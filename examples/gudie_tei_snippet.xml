@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GuDiE – TEI excerpt, Gumpenhuber chronicle, 18 and 21 October 1759 
+     Simplified: facsimile links, line breaks and original spellings are removed -->
+<div xmlns="http://www.tei-c.org/ns/1.0">
+   <!-- 18 October: two candidate ballets, each attributed with low certainty -->
+   <row>
+      <cell><date when="1759-10-18">Le 18.me</date></cell>
+      <cell>
+         <seg type="gudie:gudie_performance" corresp="#PF00498_1759-10-18_E0413">
+            <rs type="expression" ref="#E0413">Miss Sara et Sir Sampson</rs>. Trag.
+         </seg>
+         avec
+         <seg type="gudie:gudie_performance" corresp="#PF00499_1759-10-18_E1171 #PF00500_1759-10-18_E1175">
+            <rs type="expression" ref="#E1171 #E1175" cert="low">deux petits Ballets</rs>
+         </seg>.
+      </cell>
+   </row>
+   <!-- 21 October: one ballet identified (E1166), the second open between
+        two mutually exclusive alternatives (E1164, E1165) -->
+   <row>
+      <cell>
+         <seg type="gudie:gudie_performance" corresp="#PF00501_1759-10-21_E0290">
+            <rs type="expression" ref="#E0290">Murath le Tiran</rs>
+         </seg>
+         avec
+         <seg type="gudie:gudie_performance" corresp="#PF00502_1759-10-21_E1166 #PF00503_1759-10-21_EXPR_UNCERT">
+            <rs type="expression" ref="#E1164 #E1165 #E1166">deux grands Ballets<rs type="gudie:altRef" ref="#E1164 #E1165" cert="high"/></rs>
+         </seg>.
+      </cell>
+   </row>
+</div>
