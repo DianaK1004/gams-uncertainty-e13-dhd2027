@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/></marker>
+    <style>
+      .h{font-size:21px;font-weight:700}
+      .t{font-size:15px;font-weight:700}
+      .s{font-size:13px;fill:#5b6170}
+      .m{font-family:Menlo,Consolas,monospace;font-size:13px}
+      .r{fill:#c0392b}
+      .panel{fill:#ffffff;stroke:#d0d4da;stroke-width:1.5}
+      .layer{fill:#f5f6f8;stroke:none}
+      .node{fill:#ffffff;stroke:#1f2328;stroke-width:1.4}
+      .unode{fill:#fdf0ee;stroke:#c0392b;stroke-width:1.4}
+      .e{stroke:#1f2328;stroke-width:1.4;fill:none}
+      .ue{stroke:#c0392b;stroke-width:1.6;fill:none}
+      .ge{stroke:#8a8f98;stroke-width:1.2;fill:none}
+    </style>
+  </defs>
+  <rect width="1600" height="960" fill="#ffffff"/>
+
+  <!-- column headers -->
+  <text x="30" y="44" class="h">1  TEI encoding</text>
+  <text x="510" y="44" class="h">2  RDF: main graph + E13 layer</text>
+  <text x="1160" y="44" class="h">3  Query and analysis</text>
+
+  <!-- ============ 1 TEI ============ -->
+  <rect x="20" y="64" width="440" height="876" rx="10" class="panel"/>
+  <text x="40" y="96" class="s">Gumpenhuber chronicle, 21 October 1759</text>
+  <text x="40" y="118" font-style="italic">»Murath le Tiran avec deux grands Ballets«</text>
+
+  <rect x="40" y="138" width="400" height="230" rx="6" fill="#f5f6f8"/>
+  <text class="m" xml:space="preserve">
+    <tspan x="54" y="164">&lt;rs type="expression"</tspan>
+    <tspan x="54" y="184">    ref="#E1164 #E1165 #E1166"&gt;</tspan>
+    <tspan x="54" y="204">  deux grands Ballets</tspan>
+    <tspan x="54" y="224" class="r">  &lt;rs type="gudie:altRef"</tspan>
+    <tspan x="54" y="244" class="r">      ref="#E1164 #E1165"</tspan>
+    <tspan x="54" y="264" class="r">      cert="high"/&gt;</tspan>
+    <tspan x="54" y="284">&lt;/rs&gt;</tspan>
+  </text>
+  <text x="54" y="320" class="s">ref: all three candidate ballets</text>
+  <text x="54" y="340" class="s"><tspan class="r">altRef</tspan>: the two that exclude each other</text>
+
+  <text x="40" y="412" class="t">One ballet identified, one open</text>
+  <rect x="40" y="430" width="14" height="14" class="node"/>
+  <text x="64" y="442">E1166  La Reccolte des fruits</text>
+  <text x="64" y="461" class="s">identified</text>
+  <rect x="40" y="484" width="14" height="14" class="unode"/>
+  <text x="64" y="496">E1164  Les Perruquiers</text>
+  <rect x="40" y="510" width="14" height="14" class="unode"/>
+  <text x="64" y="522">E1165  Le Marché aux poissons</text>
+  <text x="64" y="541" class="s">mutually exclusive alternatives</text>
+
+  <text x="40" y="600" class="t">Why it matters</text>
+  <text x="40" y="624">The choice decides which dancers, music and</text>
+  <text x="40" y="644">choreographers are linked to the performance.</text>
+  <text x="40" y="676" class="s">In TEI the doubt is visible to readers;</text>
+  <text x="40" y="696" class="s">step 2 makes it visible to queries.</text>
+
+  <!-- arrow 1 -> 2 -->
+  <line x1="462" y1="500" x2="506" y2="500" class="e" marker-end="url(#ink)"/>
+
+  <!-- ============ 2 RDF ============ -->
+  <rect x="510" y="64" width="610" height="876" rx="10" class="panel"/>
+
+  <!-- main graph -->
+  <rect x="524" y="78" width="582" height="248" rx="8" class="layer"/>
+  <text x="540" y="104" class="t">Main graph: direct triples</text>
+  <text x="1090" y="104" class="s" text-anchor="end">queried by default</text>
+
+  <rect x="540" y="122" width="200" height="42" rx="5" class="node"/>
+  <text x="640" y="148" text-anchor="middle">PF00501 (performance)</text>
+  <rect x="880" y="122" width="210" height="42" rx="5" class="node"/>
+  <text x="985" y="148" text-anchor="middle">E0290 Murath le Tiran</text>
+  <line x1="740" y1="143" x2="878" y2="143" class="e" marker-end="url(#ink)"/>
+  <text x="810" y="135" class="s" text-anchor="middle">R25 performed</text>
+
+  <rect x="540" y="184" width="200" height="42" rx="5" class="node"/>
+  <text x="640" y="210" text-anchor="middle">PF00502 (performance)</text>
+  <rect x="880" y="184" width="210" height="42" rx="5" class="node"/>
+  <text x="985" y="210" text-anchor="middle">E1166 Reccolte des fruits</text>
+  <line x1="740" y1="205" x2="878" y2="205" class="e" marker-end="url(#ink)"/>
+  <text x="810" y="197" class="s" text-anchor="middle">R25 performed</text>
+
+  <rect x="540" y="254" width="200" height="42" rx="5" class="node"/>
+  <text x="640" y="280" text-anchor="middle">PF00503 (performance)</text>
+  <rect x="880" y="254" width="210" height="42" rx="5" class="unode"/>
+  <text x="985" y="280" text-anchor="middle">E1164 Les Perruquiers</text>
+  <line x1="740" y1="275" x2="878" y2="275" class="ue" stroke-dasharray="6 4" marker-end="url(#red)"/>
+  <text x="810" y="267" class="s" text-anchor="middle">R25 performed</text>
+  <text x="985" y="316" class="r" font-size="13" text-anchor="middle">flattened from preferred E13</text>
+
+  <!-- E13 layer -->
+  <rect x="524" y="340" width="582" height="420" rx="8" fill="#fdf7f6"/>
+  
+  <!-- P140 links -->
+  <path d="M655,420 L620,298" class="ge" marker-end="url(#gray)"/>
+  <path d="M960,420 L705,298" class="ge" marker-end="url(#gray)"/>
+  <text x="600" y="400" class="s" paint-order="stroke" stroke="#fdf7f6" stroke-width="6">P140</text>
+  <text x="870" y="400" class="s" paint-order="stroke" stroke="#fdf7f6" stroke-width="6">P140</text>
+
+  <!-- flatten arrow -->
+  <path d="M770,440 C830,420 820,340 815,282" class="ue" marker-end="url(#red)"/>
+
+  <text x="540" y="366" class="t" paint-order="stroke" stroke="#fdf7f6" stroke-width="8">E13 layer: only declared uncertainty</text>
+  <text x="1090" y="366" class="s" text-anchor="end" paint-order="stroke" stroke="#fdf7f6" stroke-width="8">queried on request</text>
+  <rect x="540" y="420" width="260" height="150" rx="6" class="unode"/>
+  <text x="556" y="446" class="t">E13  attr-E1164</text>
+  <text x="556" y="472" class="m">P140  PF00503</text>
+  <text x="556" y="492" class="m">P177  R25_performed</text>
+  <text x="556" y="512" class="m">P141  E1164 Perruquiers</text>
+  <text x="556" y="538">certainty <tspan font-weight="700">0.5</tspan></text>
+  <text x="556" y="558">status <tspan font-weight="700" class="r">preferred</tspan></text>
+
+  <rect x="830" y="420" width="260" height="150" rx="6" class="unode"/>
+  <text x="846" y="446" class="t">E13  attr-E1165</text>
+  <text x="846" y="472" class="m">P140  PF00503</text>
+  <text x="846" y="492" class="m">P177  R25_performed</text>
+  <text x="846" y="512" class="m">P141  E1165 Marché aux p.</text>
+  <text x="846" y="538">certainty <tspan font-weight="700">0.5</tspan></text>
+  <text x="846" y="558">status <tspan font-weight="700">disputed</tspan></text>
+
+  <line x1="804" y1="590" x2="826" y2="590" class="ue" marker-start="url(#red)" marker-end="url(#red)"/>
+  <line x1="670" y1="570" x2="670" y2="590" class="ue"/><line x1="670" y1="590" x2="800" y2="590" class="ue"/>
+  <line x1="960" y1="570" x2="960" y2="590" class="ue"/><line x1="830" y1="590" x2="960" y2="590" class="ue"/>
+  <text x="815" y="612" class="r" font-size="13" text-anchor="middle">is_alternative_to (mutually exclusive)</text>
+
+  <text x="540" y="646" class="t">Selective flattening</text>
+  <text x="540" y="670"><tspan font-weight="700">Before:</tspan> PF00503 has no direct triple; both candidates</text>
+  <text x="540" y="689">exist only as E13 assignments.</text>
+  <text x="540" y="714"><tspan font-weight="700">After:</tspan> the preferred E1164 is also written as a direct</text>
+  <text x="540" y="733">triple; both E13 nodes, the alternative and the note remain.</text>
+
+  <!-- beyond editions -->
+  <rect x="524" y="776" width="582" height="150" rx="8" class="layer"/>
+  <text x="540" y="802" class="t">Same pattern in prosopography (Tartinians in Europe)</text>
+  <text x="540" y="828">Naumann's contact with Tartini, dated differently by 3 sources:</text>
+  <text x="540" y="852" class="m">A 1757–1762  disputed</text>
+  <text x="540" y="872" class="m">B 1759–1762  <tspan class="r" font-weight="700">preferred</tspan> → its dates are direct triples</text>
+  <text x="540" y="892" class="m">C 1757–1763  disputed</text>
+  <text x="540" y="914" class="s">each dating is an E13 factoid with source, author, certainty and note</text>
+
+  <!-- arrow 2 -> 3 -->
+  <line x1="1122" y1="500" x2="1156" y2="500" class="e" marker-end="url(#ink)"/>
+
+  <!-- ============ 3 Query and analysis ============ -->
+  <rect x="1160" y="64" width="420" height="876" rx="10" class="panel"/>
+
+  <!-- A -->
+  <rect x="1174" y="78" width="392" height="210" rx="8" class="layer"/>
+  <text x="1190" y="104" class="t">A  Ignore the E13 layer</text>
+  <text x="1190" y="128" class="m">?perf efrbroo:R25_performed ?work</text>
+  <text x="1190" y="158" class="s">works performed on 21 Oct 1759:</text>
+  <text x="1190" y="182">Murath le Tiran</text>
+  <text x="1190" y="204">La Reccolte des fruits</text>
+  <text x="1190" y="226">Les Perruquiers <tspan class="r">(preferred reading)</tspan></text>
+  <text x="1190" y="262" class="s">→ one clean answer, as if all were certain</text>
+
+  <!-- B -->
+  <rect x="1174" y="302" width="392" height="232" rx="8" class="layer"/>
+  <text x="1190" y="328" class="t">B  Include the E13 layer</text>
+  <text x="1190" y="352" class="m">?a crm:P140 ?perf ; crm:P141 ?work ;</text>
+  <text x="1190" y="370" class="m">   gudie:has_status ?status .</text>
+  <text x="1190" y="402" class="s">work</text><text x="1400" y="402" class="s">status</text><text x="1500" y="402" class="s">cert.</text>
+  <line x1="1190" y1="410" x2="1550" y2="410" stroke="#d0d4da"/>
+  <text x="1190" y="432">Reccolte des fruits</text><text x="1400" y="432">certain</text><text x="1500" y="432">–</text>
+  <text x="1190" y="456">Les Perruquiers</text><text x="1400" y="456" class="r">preferred</text><text x="1500" y="456">0.5</text>
+  <text x="1190" y="480">Marché aux poissons</text><text x="1400" y="480">disputed</text><text x="1500" y="480">0.5</text>
+  <text x="1190" y="514" class="s">→ certain and uncertain together, filterable</text>
+
+  <!-- C -->
+  <rect x="1174" y="548" width="392" height="378" rx="8" class="layer"/>
+  <text x="1190" y="574" class="t">C  Network analysis</text>
+  <text x="1190" y="596" class="s">alternatives become one constrained hyperedge</text>
+
+  <circle cx="1235" cy="650" r="20" class="node"/>
+  <text x="1235" y="655" text-anchor="middle" font-size="12">PF503</text>
+  <ellipse cx="1430" cy="650" rx="110" ry="44" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="1508" y="655" class="r" font-size="13" font-weight="700" text-anchor="middle">XOR</text>
+  <line x1="1255" y1="650" x2="1320" y2="650" class="ue"/>
+  <circle cx="1360" cy="634" r="8" class="unode"/><text x="1374" y="639" font-size="13">Perruquiers</text>
+  <circle cx="1360" cy="668" r="8" class="unode"/><text x="1374" y="673" font-size="13">Marché</text>
+
+  <line x1="1200" y1="702" x2="1200" y2="726" class="e" marker-end="url(#ink)"/>
+  <text x="1214" y="719" class="s">collapse, expand, weight or sample</text>
+
+  <!-- realisations -->
+  <rect x="1190" y="736" width="176" height="108" rx="6" fill="#ffffff" stroke="#d0d4da"/>
+  <text x="1202" y="756" font-size="13" font-weight="700">Realisation 1</text>
+  <text x="1202" y="772" class="s" font-size="12">= preferred</text>
+  <circle cx="1222" cy="810" r="9" class="node"/>
+  <line x1="1231" y1="806" x2="1278" y2="792" class="e"/><circle cx="1284" cy="790" r="6" class="node"/>
+  <text x="1294" y="794" font-size="12">Reccolte</text>
+  <line x1="1231" y1="814" x2="1278" y2="826" class="ue"/><circle cx="1284" cy="828" r="6" class="unode"/>
+  <text x="1294" y="832" font-size="12">Perruquiers</text>
+
+  <rect x="1376" y="736" width="176" height="108" rx="6" fill="#ffffff" stroke="#d0d4da"/>
+  <text x="1388" y="756" font-size="13" font-weight="700">Realisation 2</text>
+  <text x="1388" y="772" class="s" font-size="12">= alternative</text>
+  <circle cx="1408" cy="810" r="9" class="node"/>
+  <line x1="1417" y1="806" x2="1464" y2="792" class="e"/><circle cx="1470" cy="790" r="6" class="node"/>
+  <text x="1480" y="794" font-size="12">Reccolte</text>
+  <line x1="1417" y1="814" x2="1464" y2="826" class="ue"/><circle cx="1470" cy="828" r="6" class="unode"/>
+  <text x="1480" y="832" font-size="12">Marché</text>
+
+  <text x="1190" y="874">Compare centrality, modularity, … across</text>
+  <text x="1190" y="894">realisations: robust patterns vs. patterns</text>
+  <text x="1190" y="914">that depend on one interpretation.</text>
+</svg>

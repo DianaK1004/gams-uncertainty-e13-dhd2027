@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <style>
+      .h{font-size:22px;font-weight:700}
+      .s{font-size:14px;fill:#5b6170}
+      .m{font-family:Menlo,Consolas,monospace;font-size:14px}
+      .r{fill:#c0392b}
+      .panel{fill:#fff;stroke:#d0d4da;stroke-width:1.5}
+      .node{fill:#fff;stroke:#1f2328;stroke-width:1.4}
+      .unode{fill:#fdf0ee;stroke:#c0392b;stroke-width:1.4}
+      .e{stroke:#1f2328;stroke-width:1.5;fill:none}
+      .ue{stroke:#c0392b;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1400" height="520" fill="#fff"/>
+
+  <!-- 1 TEI -->
+  <text x="30" y="44" class="h">1  TEI</text>
+  <rect x="20" y="64" width="350" height="430" rx="10" class="panel"/>
+  <text x="40" y="100" font-style="italic">»deux grands Ballets«</text>
+  <text x="40" y="122" class="s">Gumpenhuber, 21 Oct 1759</text>
+  <rect x="40" y="146" width="310" height="140" rx="6" fill="#f5f6f8"/>
+  <text class="m" xml:space="preserve">
+    <tspan x="54" y="176">&lt;rs ref="#E1164 #E1165 #E1166"&gt;</tspan>
+    <tspan x="54" y="200">  deux grands Ballets</tspan>
+    <tspan x="54" y="224" class="r">  &lt;rs type="gudie:altRef"</tspan>
+    <tspan x="54" y="248" class="r">      ref="#E1164 #E1165"/&gt;</tspan>
+    <tspan x="54" y="272">&lt;/rs&gt;</tspan>
+  </text>
+  <text x="40" y="330">One ballet identified (E1166),</text>
+  <text x="40" y="354">the second open between</text>
+  <text x="40" y="378" class="r">E1164 or E1165.</text>
+
+  <line x1="374" y1="280" x2="416" y2="280" class="e" marker-end="url(#ink)"/>
+
+  <!-- 2 RDF -->
+  <text x="430" y="44" class="h">2  RDF with E13</text>
+  <rect x="420" y="64" width="520" height="430" rx="10" class="panel"/>
+
+  <rect x="436" y="80" width="488" height="150" rx="8" fill="#f5f6f8"/>
+  <text x="452" y="106" font-weight="700">Main graph <tspan class="s" font-weight="400">direct triples</tspan></text>
+  <rect x="452" y="146" width="150" height="44" rx="5" class="node"/>
+  <text x="527" y="173" text-anchor="middle">Performance</text>
+  <rect x="740" y="118" width="168" height="38" rx="5" class="node"/>
+  <text x="824" y="143" text-anchor="middle">E1166</text>
+  <rect x="740" y="172" width="168" height="38" rx="5" class="unode"/>
+  <text x="824" y="197" text-anchor="middle">E1164</text>
+  <line x1="602" y1="160" x2="738" y2="138" class="e" marker-end="url(#ink)"/>
+  <line x1="602" y1="176" x2="738" y2="190" class="ue" stroke-dasharray="6 4" marker-end="url(#red)"/>
+  <text x="730" y="226" class="r" font-size="14" text-anchor="end">flattened (preferred)</text>
+
+  <rect x="436" y="246" width="488" height="232" rx="8" fill="#fdf7f6"/>
+  <text x="452" y="272" font-weight="700">E13 layer</text>
+  <text x="908" y="272" class="s" text-anchor="end">only declared uncertainty</text>
+
+  <rect x="452" y="300" width="200" height="96" rx="6" class="unode"/>
+  <text x="468" y="326" font-weight="700">E13 → E1164</text>
+  <text x="468" y="352">certainty 0.5</text>
+  <text x="468" y="376" class="r" font-weight="700">preferred</text>
+
+  <rect x="708" y="300" width="200" height="96" rx="6" class="unode"/>
+  <text x="724" y="326" font-weight="700">E13 → E1165</text>
+  <text x="724" y="352">certainty 0.5</text>
+  <text x="724" y="376" font-weight="700">disputed</text>
+
+  <line x1="656" y1="348" x2="704" y2="348" class="ue" marker-start="url(#red)" marker-end="url(#red)"/>
+  <text x="680" y="420" class="r" font-size="14" text-anchor="middle">mutually exclusive alternatives</text>
+  <text x="680" y="446" class="s" text-anchor="middle">both remain queryable</text>
+
+  <path d="M600,300 C650,270 740,250 790,212" class="ue" marker-end="url(#red)"/>
+
+  <line x1="944" y1="280" x2="986" y2="280" class="e" marker-end="url(#ink)"/>
+
+  <!-- 3 Query and analysis -->
+  <text x="1000" y="44" class="h">3  Query and analysis</text>
+  <rect x="990" y="64" width="390" height="430" rx="10" class="panel"/>
+
+  <rect x="1006" y="80" width="358" height="72" rx="8" fill="#f5f6f8"/>
+  <text x="1022" y="108" font-weight="700">Main graph only</text>
+  <text x="1022" y="134">E1166, E1164</text>
+
+  <rect x="1006" y="164" width="358" height="72" rx="8" fill="#fdf7f6"/>
+  <text x="1022" y="192" font-weight="700">With E13 layer</text>
+  <text x="1022" y="218">E1166 · E1164 <tspan class="r">or</tspan> E1165, with certainty</text>
+
+  <rect x="1006" y="248" width="358" height="230" rx="8" fill="#f5f6f8"/>
+  <text x="1022" y="276" font-weight="700">Network analysis</text>
+  <text x="1022" y="298" class="s">one network per possible reading</text>
+
+  <!-- realisation 1 -->
+  <text x="1030" y="334" font-size="14">Reading 1</text>
+  <circle cx="1050" cy="390" r="11" class="node"/>
+  <line x1="1061" y1="385" x2="1120" y2="362" class="e"/><circle cx="1127" cy="360" r="8" class="node"/>
+  <text x="1140" y="365" font-size="14">E1166</text>
+  <line x1="1061" y1="395" x2="1120" y2="418" class="ue"/><circle cx="1127" cy="420" r="8" class="unode"/>
+  <text x="1140" y="425" font-size="14">E1164</text>
+
+  <!-- realisation 2 -->
+  <text x="1210" y="334" font-size="14">Reading 2</text>
+  <circle cx="1230" cy="390" r="11" class="node"/>
+  <line x1="1241" y1="385" x2="1300" y2="362" class="e"/><circle cx="1307" cy="360" r="8" class="node"/>
+  <text x="1320" y="365" font-size="14">E1166</text>
+  <line x1="1241" y1="395" x2="1300" y2="418" class="ue"/><circle cx="1307" cy="420" r="8" class="unode"/>
+  <text x="1320" y="425" font-size="14">E1165</text>
+
+  <text x="1022" y="462" class="s">compare: which patterns are robust?</text>
+</svg>
